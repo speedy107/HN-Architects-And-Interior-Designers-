@@ -8,7 +8,60 @@
  const menu=$('#site-menu'),toggle=$('.menu-toggle');
  if(menu&&toggle){toggle.addEventListener('click',()=>{menu.showModal();document.body.classList.add('menu-open');});function closeMenu(){menu.close();document.body.classList.remove('menu-open');}$('.menu-close').addEventListener('click',closeMenu);menu.addEventListener('close',()=>document.body.classList.remove('menu-open'));menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));}
  const hero=$('.hero'),call=$('.fixed-call');if(hero&&call)new IntersectionObserver(([entry])=>{call.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
- const strip=$('.walk-strip'),stops=$$('.walk-stop');if(strip){let active=0;const prev=$('#walk-prev'),next=$('#walk-next');function update(i){active=i;$('#walk-room').textContent=stops[i].dataset.room;$('#walk-count').textContent=`${i+1} / ${stops.length}`;stops.forEach((s,n)=>s.classList.toggle('is-active',i===n));prev.disabled=i===0;next.disabled=i===stops.length-1;}function go(i){i=Math.max(0,Math.min(stops.length-1,i));strip.scrollTo({left:stops[i].offsetLeft-strip.offsetLeft,behavior:reduce?'instant':'smooth'});}prev.addEventListener('click',()=>go(active-1));next.addEventListener('click',()=>go(active+1));strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1));}});function nearestRoom(){const edge=strip.getBoundingClientRect().left+parseFloat(getComputedStyle(strip).paddingLeft);let closest=0,distance=Infinity;stops.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().left-edge);if(d<distance){distance=d;closest=i}});update(closest)}let scheduled=false;strip.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;nearestRoom()})}},{passive:true});const observer=new IntersectionObserver(nearestRoom,{root:strip,threshold:[0,.5,1]});stops.forEach(s=>observer.observe(s));update(0);}
+ const roomIndex = $('.walk-index');
+ if (roomIndex) {
+  const tabs = $$('.walk-tab', roomIndex);
+  const scenes = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let activeRoom = 0;
+
+  function selectRoom(index, reveal) {
+   if (index === activeRoom && reveal) return;
+   activeRoom = index;
+   tabs.forEach((tab, position) => {
+    const selected = position === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    scenes[position].hidden = !selected;
+   });
+
+   const frame = $('.walk-frame img', scenes[index]);
+   frame.loading = 'eager';
+   if (reveal && !motion.matches) {
+    frame.getAnimations().forEach(animation => animation.cancel());
+    frame.animate([
+     { clipPath: 'inset(0 0 0 9%)', opacity: .55 },
+     { clipPath: 'inset(0 0 0 0)', opacity: 1 }
+    ], { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' });
+   }
+  }
+
+  roomIndex.setAttribute('role', 'tablist');
+  tabs.forEach((tab, index) => {
+   tab.setAttribute('role', 'tab');
+   scenes[index].setAttribute('role', 'tabpanel');
+   scenes[index].setAttribute('aria-labelledby', tab.id);
+   scenes[index].tabIndex = 0;
+   tab.addEventListener('click', () => selectRoom(index, true));
+   tab.addEventListener('keydown', event => {
+    const destinations = {
+     ArrowLeft: (index + tabs.length - 1) % tabs.length,
+     ArrowRight: (index + 1) % tabs.length,
+     ArrowUp: (index + tabs.length - 1) % tabs.length,
+     ArrowDown: (index + 1) % tabs.length,
+     Home: 0,
+     End: tabs.length - 1,
+    };
+    const destination = destinations[event.key];
+    if (!Number.isInteger(destination)) return;
+    event.preventDefault();
+    selectRoom(destination, true);
+    tabs[destination].focus();
+   });
+  });
+  selectRoom(0, false);
+  roomIndex.hidden = false;
+ }
  $$('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
 })();
 /* Pointer-responsive controls, sectional navigation and spatial gallery entry. */
