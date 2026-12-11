@@ -473,6 +473,34 @@ html.intro-pending body{overflow:hidden}
 .portfolio-photo img{display:block;width:100%;height:auto;object-fit:contain;background:var(--surface)}
 .portfolio-photo-lead img{width:auto;max-width:100%;max-height:min(75svh,780px);margin-inline:auto}
 
+/* Architectural briefs & Ulwe service landing sections */
+.project-brief{
+ margin:0 var(--gutter) 54px;padding-top:28px;border-top:1px solid var(--line);
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,6vw,84px);align-items:start;
+}
+.project-brief h2{font:600 12px/1.5 var(--avant);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.project-brief p{color:var(--muted);font-size:16px;line-height:1.85;max-width:58ch}
+.seo-section{margin:0 var(--gutter);padding:56px 0;border-top:1px solid var(--line)}
+.seo-section h2{font-size:clamp(32px,4vw,54px);margin-bottom:28px}
+.seo-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,68px)}
+.seo-item{border-top:1px solid rgba(237,234,225,.16);padding-top:22px}
+.seo-item h3{font-size:clamp(24px,2.4vw,34px);line-height:1.18;margin-bottom:12px}
+.seo-item p{color:var(--muted);font-size:15.5px;line-height:1.8;max-width:46ch}
+.seo-item p a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:4px}
+.faq-list{border-bottom:1px solid var(--line)}
+.faq-list details{border-top:1px solid var(--line)}
+.faq-list summary{
+ list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+ padding:22px 0;font:400 clamp(22px,2.4vw,32px)/1.25 var(--display);
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font:400 22px/1 var(--sans);color:var(--gold);flex-shrink:0}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{color:var(--muted);font-size:15.5px;line-height:1.8;max-width:62ch;padding:0 0 24px}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.footer-links a{transition:color .25s}
+.footer-links a:hover{color:var(--gold-bright)}
+
 /* Fullscreen architectural lightbox dialog */
 dialog.hn-lightbox{
  width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px var(--gutter);
@@ -523,6 +551,8 @@ dialog.hn-lightbox::backdrop{background:transparent}
  .portfolio-entry:nth-child(even) .portfolio-cover,.portfolio-entry:nth-child(even) .portfolio-copy{grid-column:auto;grid-row:auto}
  .portfolio-photos{grid-template-columns:minmax(0,1fr)}
  .portfolio-photo-lead img{width:100%;max-height:none}
+ .project-brief,.seo-columns{grid-template-columns:1fr;gap:20px}
+ .project-brief{margin-bottom:38px}
 }
 @media(max-width:650px){
  :root{--gutter:7vw}
