@@ -443,34 +443,36 @@ html.intro-pending body{overflow:hidden}
 .gallery-transition img{position:absolute;object-fit:cover;max-width:none}
 .gallery-arrival body{opacity:0}
 
-/* Planning section spotlight bento cards */
+/* Planning section: interactive editorial index + sticky architectural preview */
 .planning{padding:115px var(--gutter) 125px;background:var(--bg)}
-.planning-intro{display:block;margin-bottom:60px}
+.planning-intro{display:block;margin-bottom:56px}
 .planning-intro h2{font-size:clamp(42px,4.8vw,74px)}
-.planning-intro>p{width:100%;max-width:58ch;color:rgb(237 234 225 / 80%);font-size:17px;margin-top:24px}
-.planning-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:0;counter-reset:plan}
-.planning-grid article{
- position:relative;min-width:0;counter-increment:plan;overflow:hidden;
- border:1px solid rgba(200,176,132,.2);border-radius:10px;
- padding:36px 32px 34px;
- background:linear-gradient(155deg,rgba(31,32,27,.92) 0%,rgba(20,21,19,.98) 100%);
- transition:border-color .35s,transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;
-}
-.planning-grid article::before{
- content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
- background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(200,176,132,.14),transparent 65%);
-}
-.planning-grid article::after{
- content:"0" counter(plan);position:absolute;top:18px;right:24px;
- font:italic 300 54px/1 var(--editorial);color:rgba(200,176,132,.22);
- pointer-events:none;transition:color .35s,transform .4s;
-}
-.planning-grid article:hover{border-color:rgba(200,176,132,.6);transform:translateY(-4px);box-shadow:0 18px 46px rgba(0,0,0,.4)}
-.planning-grid article:hover::before{opacity:1}
-.planning-grid article:hover::after{color:rgba(200,176,132,.52);transform:translateY(-2px)}
-.planning-text{border-top:0;padding-top:0;position:relative;z-index:1}
-.planning-grid h3{font-size:clamp(28px,2.8vw,40px);line-height:1.18;margin-bottom:18px;padding-right:52px}
-.planning-grid p{max-width:44ch;color:var(--muted);font-size:15.5px;line-height:1.82;text-wrap:pretty}
+.planning-intro>p{width:100%;max-width:58ch;color:rgb(237 234 225 / 80%);font-size:17px;margin-top:22px}
+.planning-editorial{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(280px,.88fr);gap:clamp(36px,6vw,88px);align-items:start}
+.planning-list{border-top:1px solid var(--line)}
+.plan-row{border-bottom:1px solid var(--line);transition:border-color .35s}
+.plan-row.is-active{border-bottom-color:var(--gold)}
+.plan-trigger{width:100%;display:grid;grid-template-columns:44px 1fr 24px;align-items:baseline;gap:18px;padding:28px 0;text-align:left}
+.plan-num{font:400 12px/1 var(--mono);letter-spacing:.14em;color:var(--muted);transition:color .3s}
+.plan-row.is-active .plan-num,.plan-row:hover .plan-num{color:var(--gold-bright)}
+.plan-title{font:400 clamp(26px,2.8vw,42px)/1.14 var(--display);letter-spacing:-.02em;transition:color .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.plan-row:hover .plan-title{color:var(--gold-bright);transform:translateX(6px)}
+.plan-row.is-active .plan-title{font-family:var(--editorial);font-style:italic;color:var(--gold-bright)}
+.plan-plus{position:relative;width:16px;height:16px;align-self:center;justify-self:end}
+.plan-plus::before,.plan-plus::after{content:"";position:absolute;left:50%;top:50%;background:var(--gold);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s}
+.plan-plus::before{width:14px;height:1px;transform:translate(-50%,-50%)}
+.plan-plus::after{width:1px;height:14px;transform:translate(-50%,-50%)}
+.plan-row.is-active .plan-plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.plan-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .48s cubic-bezier(.22,1,.36,1)}
+.plan-row.is-active .plan-body{grid-template-rows:1fr}
+.plan-body-inner{overflow:hidden;padding-left:62px}
+.plan-body-inner p{max-width:48ch;color:var(--muted);font-size:16px;line-height:1.8;padding-bottom:28px}
+.plan-inline-photo{display:none}
+.planning-stage{position:sticky;top:96px}
+.stage-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--surface);border:1px solid rgba(200,176,132,.25)}
+.stage-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.stage-frame img.is-swapping{opacity:.2;transform:scale(1.04)}
+.stage-caption{margin-top:14px;font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
 /* Studio / About HN */
 .about-hn{padding-top:110px;padding-bottom:110px;border-top:1px solid var(--line);gap:7vw}
@@ -549,6 +551,17 @@ dialog.hn-lightbox::backdrop{background:transparent}
  .hero-image-wrap{left:20%}
  .studio-body{gap:30px}
 }
+@media(max-width:860px){
+ .planning-editorial{grid-template-columns:1fr;gap:0}
+ .planning-stage{display:none}
+ .plan-trigger{grid-template-columns:34px 1fr 20px;gap:12px;padding:22px 0}
+ .plan-title{font-size:clamp(25px,5.2vw,34px)}
+ .plan-row:hover .plan-title{transform:none}
+ .plan-body-inner{padding-left:0}
+ .plan-body-inner p{font-size:15px;padding-bottom:18px}
+ .plan-inline-photo{display:block;margin:0 0 24px;aspect-ratio:16/10;overflow:hidden;background:var(--surface);border:1px solid rgba(200,176,132,.2)}
+ .plan-inline-photo img{width:100%;height:100%;object-fit:cover}
+}
 @media(max-width:768px){
  .floating-dock{bottom:14px;gap:0;padding:6px}
  .floating-dock a{font-size:11px;padding:12px 11px}
@@ -596,11 +609,7 @@ dialog.hn-lightbox::backdrop{background:transparent}
  .planning-intro{display:block;margin-bottom:36px}
  .planning-intro h2{font-size:40px}
  .planning-intro>p{margin-top:20px;max-width:none}
- .planning-grid{grid-template-columns:1fr;gap:20px}
- .planning-grid article{padding:28px 22px 26px}
- .planning-grid article::after{font-size:42px;top:14px;right:18px}
- .planning-grid h3{font-size:30px;margin-bottom:14px}
- .planning-grid p{font-size:15.5px;max-width:44ch}
+ .plan-title{font-size:clamp(25px,7vw,34px)}
  .about-hn{padding:65px var(--gutter)}
  .about-description{font-size:35px}
  .about-bottom{gap:28px;align-items:start;flex-direction:column;margin-top:35px}
