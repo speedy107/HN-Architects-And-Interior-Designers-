@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://speedy107.github.io/HN-Architects-And-Interior-Designers-/sitemap.xml
+Sitemap: https://hnarchitects.in/sitemap.xml
