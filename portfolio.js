@@ -222,43 +222,25 @@
   document.fonts.ready.then(track);
  }
 
- /* Interactive Editorial Planning Index (desktop preview + mobile accordion) */
- const planRows=$$('.plan-row'),stageImg=$('.planning-stage img'),stageCap=$('.stage-caption');
- if(planRows.length){
-  function setActivePlan(targetRow){
-   const wasActive=targetRow.classList.contains('is-active');
-   planRows.forEach(row=>{
-    const active=row===targetRow;
-    row.classList.toggle('is-active',active);
-    const btn=$('.plan-trigger',row);
-    if(btn)btn.setAttribute('aria-expanded',String(active));
-   });
-   if(!wasActive&&stageImg&&stageCap){
-    const nextSrc=targetRow.dataset.planImg,nextCap=targetRow.dataset.planCap||'';
-    if(nextSrc&&stageImg.getAttribute('src')!==nextSrc){
-     stageImg.classList.add('is-swapping');
-     setTimeout(()=>{stageImg.src=nextSrc;stageCap.textContent=nextCap;stageImg.classList.remove('is-swapping');},140);
-    }else{
-     stageCap.textContent=nextCap;
-    }
+ /* Scroll-Lit Editorial Wall (illuminates whichever planning statement is in focus) */
+ const planStatements=$$('.plan-statement');
+ if(planStatements.length&&!reduce){
+  let planTick=false;
+  function updateLitPlan(){
+   planTick=false;
+   const center=innerHeight*.52;
+   let best=planStatements[0],bestDist=Infinity;
+   for(const el of planStatements){
+    const r=el.getBoundingClientRect();
+    const d=Math.abs((r.top+r.height*.5)-center);
+    if(d<bestDist){bestDist=d;best=el;}
    }
+   planStatements.forEach(el=>el.classList.toggle('is-lit',el===best));
   }
-  planRows.forEach(row=>{
-   const btn=$('.plan-trigger',row);
-   if(btn){
-    btn.addEventListener('click',()=>{
-     if(matchMedia('(max-width: 860px)').matches&&row.classList.contains('is-active')){
-      row.classList.remove('is-active');
-      btn.setAttribute('aria-expanded','false');
-      return;
-     }
-     setActivePlan(row);
-    });
-   }
-   if(finePointer){
-    row.addEventListener('mouseenter',()=>setActivePlan(row));
-   }
-  });
+  window.addEventListener('scroll',()=>{if(!planTick){planTick=true;requestAnimationFrame(updateLitPlan);}},{passive:true});
+  updateLitPlan();
+ }else{
+  planStatements.forEach(el=>el.classList.add('is-lit'));
  }
 
  /* Magnetic CTA & 3D portal cards */
@@ -282,7 +264,7 @@
  }
 
  /* Scroll-triggered staggered reveals (progressive, never stuck hidden) */
- const revealTargets=$$('.planning-editorial,.studio-main,.walk-layout,.portfolio-entry,.portfolio-photo,.next-project');
+ const revealTargets=$$('.studio-main,.walk-layout,.portfolio-entry,.portfolio-photo,.next-project');
  if(!reduce&&!isBackNav&&'IntersectionObserver' in window&&revealTargets.length){
   const ro=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{
