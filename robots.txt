@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://hnarchitects.in/sitemap.xml
+Sitemap: https://hn-architects-ulwe.gauzyanole1.chatgpt.site/sitemap.xml

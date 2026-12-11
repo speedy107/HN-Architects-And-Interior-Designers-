@@ -104,3 +104,14 @@ html.intro-pending .loader{visibility:visible;pointer-events:auto}html.intro-pen
  .portfolio-photos{grid-template-columns:minmax(0,1fr)}
  .portfolio-photo-lead img{width:100%;max-height:none}
 }
+
+/* Mobile portfolio footer: keep the category cue and title on separate lines. */
+@media(max-width:650px){
+ .next-project{padding:48px 0 58px}
+ .next-project>span{display:block;margin:0 0 12px;line-height:1.4}
+ .next-project>a{display:block;max-width:12ch;font-size:clamp(42px,12vw,58px);line-height:1.08}
+ .project-page .fixed-call{right:max(var(--gutter),env(safe-area-inset-right));max-width:calc(100vw - 2 * var(--gutter))}
+ .project-page .fixed-call .call-label{max-width:82px;padding:0 8px}
+ .project-page .fixed-call .call-label>span{font-size:0}
+ .project-page .fixed-call .call-label>span::after{content:"Call HN";font-size:13px}
+}
