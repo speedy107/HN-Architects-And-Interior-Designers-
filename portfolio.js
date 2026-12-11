@@ -119,8 +119,7 @@
  window.addEventListener('pagehide',resetPageState);
  window.addEventListener('pageshow',e=>{
   removeTransitionOverlays();
-  document.documentElement.classList.remove('intro-pending');
-  if(e.persisted){
+  if(e.persisted||isBackNav){
    resetPageState();
    if(syncDock)requestAnimationFrame(syncDock);
   }
