@@ -193,18 +193,7 @@ body.menu-open,body.menu-open *{cursor:auto!important}
  position:absolute;inset:0;
  background:linear-gradient(120deg,rgba(14,15,13,.84) 0%,rgba(20,21,19,.58) 52%,rgba(20,21,19,.45) 100%);
 }
-.hero-copy{padding-top:4vh;position:relative;z-index:2}
-.hero-meta{
- display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;
- padding:7px 14px;border:1px solid rgba(200,176,132,.3);border-radius:999px;
- background:rgba(20,21,19,.62);backdrop-filter:blur(10px);
- font:400 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);
-}
-.hero-meta-dot{
- width:6px;height:6px;border-radius:50%;background:var(--gold-bright);
- box-shadow:0 0 10px var(--gold);animation:blinkGlow 2.4s ease-in-out infinite;
-}
-@keyframes blinkGlow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.hero-copy{padding-top:7vh;position:relative;z-index:2}
 .hero-copy h1{font-size:clamp(88px,11.2vw,176px);line-height:.98;letter-spacing:-.02em}
 .hero-copy h1>span{display:block}
 .hero-copy h1>span+span{padding-left:8vw}
@@ -588,8 +577,7 @@ dialog.hn-lightbox::backdrop{background:transparent}
  .menu-bottom{font-size:12px;flex-wrap:wrap}
  .hero{height:94svh;min-height:700px;padding:132px var(--gutter) 45px}
  .hero-image-wrap{top:106px;bottom:24px;left:10%;right:0}
- .hero-copy{padding-top:24px}
- .hero-meta{font-size:9.5px;padding:6px 12px;margin-bottom:20px}
+ .hero-copy{padding-top:40px}
  .hero-copy h1{font-size:clamp(56px,17vw,100px);line-height:1.05}
  .hero-copy h1>span+span{padding-left:0;white-space:nowrap}
  .hero-copy p{font-size:15px;margin-top:24px}
