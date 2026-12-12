@@ -207,17 +207,18 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 .planning-grid p{max-width:44ch;color:var(--muted);font-size:15.5px;line-height:1.82;text-wrap:pretty}
 .planning-swipe-hint{display:none;margin-top:14px;font:600 11px/1 var(--avant);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
-/* Immersive 3D project portals (GPU-only transitions, zero flex reflow or filter repaint) */
+/* Immersive project portals (smooth flex enlarge + photo zoom, zero filter/transform conflict) */
 .project-index{background:var(--surface);padding:110px var(--gutter) 125px;position:relative;overflow:hidden;border-top:1px solid var(--line)}
 .index-title{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:65px}
 .index-title h2{font-size:clamp(48px,5.5vw,86px)}
-.immersive-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;height:610px;perspective:1400px}
-.immersive-selector .category{min-width:0;margin:0;transition:opacity .4s ease}
-.immersive-selector:has(.category:hover) .category:not(:hover),.immersive-selector:has(.category:focus-within) .category:not(:focus-within){opacity:.74}
+.immersive-selector{display:flex;gap:16px;height:615px}
+.immersive-selector .category{flex:1;min-width:0;margin:0;transition:flex .55s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+.immersive-selector:has(.category:hover) .category:hover,.immersive-selector:has(.category:focus-within) .category:focus-within{flex:1.38}
+.immersive-selector:has(.category:hover) .category:not(:hover),.immersive-selector:has(.category:focus-within) .category:not(:focus-within){opacity:.76}
 .portal{
  height:100%;display:block;position:relative;overflow:hidden;border-radius:6px;isolation:isolate;
  border:1px solid rgba(200,176,132,.22);
- transition:border-color .35s ease,box-shadow .35s ease;
+ transition:border-color .35s ease,box-shadow .35s ease,transform .55s cubic-bezier(.22,1,.36,1);
  will-change:transform;
 }
 .portal-glint{
@@ -225,16 +226,16 @@ body.menu-open,body.menu-open *{cursor:auto!important}
  pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;will-change:transform;
  background:radial-gradient(circle,rgba(234,214,174,.18) 0%,transparent 65%);
 }
-.portal:hover,.portal:focus-visible{border-color:rgba(200,176,132,.75);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.portal:hover,.portal:focus-visible{border-color:rgba(200,176,132,.75);box-shadow:0 24px 64px rgba(0,0,0,.5);transform:translate3d(0,-4px,0)}
 .portal:hover .portal-glint,.portal:focus-visible .portal-glint{opacity:1}
 .portal .project-photo{position:absolute;inset:0;aspect-ratio:auto;height:100%;z-index:-2}
 .portal .project-photo::after{
  content:"";position:absolute;inset:0;background:rgba(14,15,13,.36);
  transition:opacity .5s cubic-bezier(.22,1,.36,1);pointer-events:none;
 }
-.portal:hover .project-photo::after,.portal:focus-visible .project-photo::after{opacity:.14}
-.portal .project-photo img{height:100%;width:100%;object-fit:cover;transition:transform .85s cubic-bezier(.22,1,.36,1)}
-.portal:hover .project-photo img,.portal:focus-visible .project-photo img{transform:scale(1.045)}
+.portal:hover .project-photo::after,.portal:focus-visible .project-photo::after{opacity:.12}
+.portal .project-photo img{height:100%;width:100%;object-fit:cover;transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.portal:hover .project-photo img,.portal:focus-visible .project-photo img{transform:scale(1.06)}
 .portal:after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(10,11,9,.88));z-index:-1}
 .portal-copy{position:absolute;bottom:42px;left:36px;right:28px;z-index:2}
 .portal h3{font:clamp(42px,5vw,76px)/1.06 var(--display);white-space:nowrap;margin:0 0 24px;letter-spacing:-.02em;transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s}
@@ -501,8 +502,8 @@ html.intro-pending body{overflow:hidden}
  .floating-dock{bottom:14px;gap:0;padding:6px}
  .floating-dock a{font-size:11px;padding:12px 11px}
  .dock-indicator{top:6px;left:6px;height:36px}
- .immersive-selector{grid-template-columns:1fr;height:auto;gap:18px}
- .immersive-selector .category{height:490px}
+ .immersive-selector{flex-direction:column;height:auto;gap:18px}
+ .immersive-selector .category{flex:none!important;height:490px}
  .portal-copy{left:24px;bottom:28px;right:24px}
  .portal h3{font-size:clamp(38px,11vw,52px);white-space:normal}
  .footer{padding-bottom:110px}

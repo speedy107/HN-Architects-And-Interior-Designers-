@@ -293,27 +293,18 @@
    const glint=document.createElement('span');
    glint.className='portal-glint';glint.setAttribute('aria-hidden','true');
    portal.prepend(glint);
-   let pRaf=0,gx=0,gy=0,rx=0,ry=0;
+   let pRaf=0,gx=0,gy=0;
    portal.addEventListener('pointermove',e=>{
     const r=portal.getBoundingClientRect();
-    const ox=e.clientX-r.left,oy=e.clientY-r.top;
-    gx=ox-220;gy=oy-220;
-    rx=((.5-oy/r.height)*2.8);ry=((ox/r.width-.5)*3.4);
+    gx=e.clientX-r.left-220;gy=e.clientY-r.top-220;
     if(!pRaf){
      pRaf=requestAnimationFrame(()=>{
       pRaf=0;
       glint.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
-      portal.style.transform=`perspective(1200px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
      });
     }
    },{passive:true});
-   portal.addEventListener('pointerleave',()=>{
-    if(pRaf){cancelAnimationFrame(pRaf);pRaf=0;}
-    portal.style.transition='border-color .35s ease,box-shadow .35s ease,transform .42s cubic-bezier(.22,1,.36,1)';
-    portal.style.transform='';
-    setTimeout(()=>{portal.style.transition='';},430);
-   });
-   portal.addEventListener('pointerenter',()=>{portal.style.transition='';});
+   portal.addEventListener('pointerleave',()=>{if(pRaf){cancelAnimationFrame(pRaf);pRaf=0;}});
   });
  }
 
