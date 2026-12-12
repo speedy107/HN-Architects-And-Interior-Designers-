@@ -207,35 +207,40 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 .planning-grid p{max-width:44ch;color:var(--muted);font-size:15.5px;line-height:1.82;text-wrap:pretty}
 .planning-swipe-hint{display:none;margin-top:14px;font:600 11px/1 var(--avant);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
-/* Immersive 3D project portals */
+/* Immersive 3D project portals (GPU-only transitions, zero flex reflow or filter repaint) */
 .project-index{background:var(--surface);padding:110px var(--gutter) 125px;position:relative;overflow:hidden;border-top:1px solid var(--line)}
 .index-title{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:65px}
 .index-title h2{font-size:clamp(48px,5.5vw,86px)}
-.immersive-selector{display:flex;gap:14px;height:640px;perspective:1400px}
-.immersive-selector .category{flex:1;min-width:0;margin:0;transition:flex .85s cubic-bezier(.22,1,.36,1)}
-.immersive-selector:has(.category:hover) .category:hover,.immersive-selector:has(.category:focus-within) .category:focus-within{flex:1.65}
+.immersive-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;height:610px;perspective:1400px}
+.immersive-selector .category{min-width:0;margin:0;transition:opacity .4s ease}
+.immersive-selector:has(.category:hover) .category:not(:hover),.immersive-selector:has(.category:focus-within) .category:not(:focus-within){opacity:.74}
 .portal{
  height:100%;display:block;position:relative;overflow:hidden;border-radius:6px;isolation:isolate;
  border:1px solid rgba(200,176,132,.22);
- transition:border-color .45s,box-shadow .45s,transform .35s cubic-bezier(.22,1,.36,1);
+ transition:border-color .35s ease,box-shadow .35s ease;
  will-change:transform;
 }
-.portal::before{
- content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
- background:radial-gradient(520px circle at var(--px,50%) var(--py,50%),rgba(234,214,174,.2),transparent 60%);
- transition:opacity .35s;
+.portal-glint{
+ position:absolute;left:0;top:0;width:440px;height:440px;border-radius:50%;
+ pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;will-change:transform;
+ background:radial-gradient(circle,rgba(234,214,174,.18) 0%,transparent 65%);
 }
-.portal:hover,.portal:focus-visible{border-color:rgba(200,176,132,.75);box-shadow:0 26px 75px rgba(0,0,0,.55)}
-.portal:hover::before{opacity:1}
+.portal:hover,.portal:focus-visible{border-color:rgba(200,176,132,.75);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.portal:hover .portal-glint,.portal:focus-visible .portal-glint{opacity:1}
 .portal .project-photo{position:absolute;inset:0;aspect-ratio:auto;height:100%;z-index:-2}
-.portal .project-photo img{height:100%;width:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .7s;filter:brightness(.68) contrast(1.04)}
-.portal:hover .project-photo img,.portal:focus-visible .project-photo img{transform:scale(1.07);filter:brightness(.92) contrast(1.06)}
-.portal:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(10,11,9,.88));z-index:-1}
+.portal .project-photo::after{
+ content:"";position:absolute;inset:0;background:rgba(14,15,13,.36);
+ transition:opacity .5s cubic-bezier(.22,1,.36,1);pointer-events:none;
+}
+.portal:hover .project-photo::after,.portal:focus-visible .project-photo::after{opacity:.14}
+.portal .project-photo img{height:100%;width:100%;object-fit:cover;transition:transform .85s cubic-bezier(.22,1,.36,1)}
+.portal:hover .project-photo img,.portal:focus-visible .project-photo img{transform:scale(1.045)}
+.portal:after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(10,11,9,.88));z-index:-1}
 .portal-copy{position:absolute;bottom:42px;left:36px;right:28px;z-index:2}
-.portal h3{font:clamp(42px,5vw,76px)/1.06 var(--display);white-space:nowrap;margin:0 0 24px;letter-spacing:-.02em;transition:transform .45s cubic-bezier(.22,1,.36,1),color .35s}
+.portal h3{font:clamp(42px,5vw,76px)/1.06 var(--display);white-space:nowrap;margin:0 0 24px;letter-spacing:-.02em;transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s}
 .portal:hover h3{color:var(--gold-bright);transform:translateX(4px)}
 .portal-action{display:flex;align-items:center;justify-content:space-between;font:700 11.5px/1 var(--avant);letter-spacing:.16em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.32);padding-top:18px;max-width:340px}
-.portal-action>span{width:42px;height:42px;border:1px solid rgba(200,176,132,.55);border-radius:50%;display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,transform .5s,border-color .3s}
+.portal-action>span{width:42px;height:42px;border:1px solid rgba(200,176,132,.55);border-radius:50%;display:grid;place-items:center;font-size:20px;transition:background .28s,color .28s,transform .42s cubic-bezier(.22,1,.36,1),border-color .28s}
 .portal:hover .portal-action>span,.portal:focus-visible .portal-action>span{background:var(--gold);color:var(--bg);border-color:var(--gold);transform:rotate(45deg)}
 
 /* Residence walkthrough */
@@ -496,8 +501,8 @@ html.intro-pending body{overflow:hidden}
  .floating-dock{bottom:14px;gap:0;padding:6px}
  .floating-dock a{font-size:11px;padding:12px 11px}
  .dock-indicator{top:6px;left:6px;height:36px}
- .immersive-selector{height:auto;flex-direction:column;gap:18px}
- .immersive-selector .category{flex:none!important;height:490px}
+ .immersive-selector{grid-template-columns:1fr;height:auto;gap:18px}
+ .immersive-selector .category{height:490px}
  .portal-copy{left:24px;bottom:28px;right:24px}
  .portal h3{font-size:clamp(38px,11vw,52px);white-space:normal}
  .footer{padding-bottom:110px}
