@@ -108,18 +108,6 @@
  window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(updateScroll);}},{passive:true});
  updateScroll();
 
- /* Header kinetic roll links */
- $$('.header .desktop-link').forEach(link=>{
-  if(link.querySelector('.nav-roll'))return;
-  const label=link.textContent.trim();
-  const wrap=document.createElement('span');wrap.className='nav-roll';
-  const a=document.createElement('span');a.textContent=label;
-  const b=document.createElement('span');b.textContent=label;b.setAttribute('aria-hidden','true');
-  wrap.append(a,b);
-  link.textContent='';
-  link.append(wrap);
- });
-
  /* Contextual cursor + shiny pointer aura + contact spotlight */
  const cursor=$('#cursor'),cursorTag=$('#cursor .cursor-tag');
  if(finePointer&&!reduce){

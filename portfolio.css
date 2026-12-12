@@ -58,49 +58,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .skip{position:fixed;top:-100px;left:20px;background:var(--gold);color:var(--bg);padding:12px;z-index:200}
 .skip:focus{top:16px}
 
-/* Header with kinetic roll typography */
-.header{
- height:110px;padding:0 4vw;position:absolute;inset:0 0 auto;
- display:flex;align-items:center;justify-content:space-between;z-index:30;
-}
-.brand{width:105px;height:105px;flex-shrink:0;display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.brand:hover{transform:scale(1.04)}
+/* Original clean architectural header */
+.header{height:110px;padding:0 4vw;position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;z-index:30}
+.brand{width:105px;height:105px;flex-shrink:0;display:block}
 .brand img{width:100%;height:100%;object-fit:contain}
-.header nav{display:flex;align-items:center;gap:34px}
-.header .desktop-link{
- position:relative;display:inline-flex;align-items:center;gap:7px;padding:10px 2px;
- font:700 11.5px/1 var(--avant);letter-spacing:.18em;text-transform:uppercase;
- transition:color .35s;
-}
-.header .desktop-link::before{
- content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;
- background:var(--gold-bright);transform:scaleX(0);transform-origin:100% 50%;
- transition:transform .42s cubic-bezier(.22,1,.36,1);
-}
-.header .desktop-link[href*="instagram"]::after{
- content:"↗";font-family:var(--sans);font-size:12px;line-height:1;
- color:var(--gold);transition:transform .35s cubic-bezier(.22,1,.36,1);
-}
-.header .desktop-link:hover,.header .desktop-link:focus-visible{color:var(--gold-bright)}
-.header .desktop-link:hover::before,.header .desktop-link:focus-visible::before{transform:scaleX(1);transform-origin:0 50%}
-.header .desktop-link[href*="instagram"]:hover::after{transform:translate(2px,-2px)}
-
-.nav-roll{position:relative;display:inline-block;overflow:hidden;height:1.18em;line-height:1.18}
-.nav-roll>span{display:block;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .32s}
-.nav-roll>span:last-child{
- position:absolute;left:0;top:100%;font-family:var(--editorial);font-style:italic;
- font-weight:400;font-size:15px;letter-spacing:.06em;color:var(--gold-bright);
-}
-.header .desktop-link:hover .nav-roll>span:first-child{transform:translateY(-105%);opacity:0}
-.header .desktop-link:hover .nav-roll>span:last-child{transform:translateY(-100%)}
-
-.menu-toggle{
- display:flex;align-items:center;gap:14px;padding:12px 4px;
- font:700 11.5px/1 var(--avant);letter-spacing:.18em;text-transform:uppercase;transition:color .35s;
-}
-.menu-toggle:hover{color:var(--gold-bright)}
-.menu-lines{width:26px;height:10px;border-block:1px solid currentColor;transition:width .35s,border-color .35s}
-.menu-toggle:hover .menu-lines{width:34px;border-color:var(--gold)}
+.header nav{display:flex;align-items:center;gap:40px}
+.header nav a,.menu-toggle{font-size:14px;transition:color .25s}
+.header nav a:hover,.menu-toggle:hover{color:var(--gold)}
+.menu-toggle{display:flex;align-items:center;gap:15px;padding:15px}
+.menu-lines{width:29px;height:12px;border-block:1px solid currentColor}
 
 /* Fullscreen menu overlay */
 .site-menu{
@@ -522,10 +488,9 @@ html.intro-pending body{overflow:hidden}
 @media(max-width:650px){
  :root{--gutter:7vw}
  .header{height:92px;padding:0 5vw}
- .brand{width:84px;height:84px}
+ .brand{width:86px;height:86px}
  .header .desktop-link{display:none}
- .header nav{gap:12px}
- .menu-toggle{padding:10px 0;font-size:11px}
+ .header nav{gap:15px}
  .site-menu{padding:22px 7vw}
  .menu-top>span{max-width:19ch;font-size:11px}
  .site-menu nav{padding:20px 0}
