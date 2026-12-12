@@ -5,6 +5,20 @@
  const isBackNav=navEntry&&navEntry.type==='back_forward';
  const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
+ /* Keep black-and-gold static icons for Google Search while restoring previous transparent icon in browser tabs */
+ try{
+  const cssLink=$('link[rel="stylesheet"][href*="portfolio.css"]');
+  if(cssLink){
+   $$('link[rel="icon"]').forEach(el=>el.remove());
+   [['48x48','assets/favicon-tab-48.png?v=1'],['192x192','assets/favicon-tab-192.png?v=1']].forEach(([sz,relPath])=>{
+    const l=document.createElement('link');
+    l.rel='icon';l.type='image/png';l.sizes=sz;
+    l.href=new URL(relPath,cssLink.href).href;
+    document.head.appendChild(l);
+   });
+  }
+ }catch{}
+
  function removeTransitionOverlays(){$$('.gallery-transition').forEach(el=>el.remove());}
  function finishIntro(){
   document.documentElement.classList.remove('intro-pending');
