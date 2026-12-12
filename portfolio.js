@@ -53,12 +53,15 @@
  try{seen=sessionStorage.getItem('hn-intro-seen')==='1';sessionStorage.setItem('hn-intro-seen','1');}catch{}
  if(loader&&!seen&&!isBackNav&&!location.hash)runIntro();else finishIntro();
 
- /* Grainy background, shiny cursor spotlight & top scroll meter */
- if(!$('.scroll-progress')){
-  const prog=document.createElement('div');prog.className='scroll-progress';prog.setAttribute('aria-hidden','true');
-  const grain=document.createElement('div');grain.className='grain-overlay';grain.setAttribute('aria-hidden','true');
-  const aura=document.createElement('div');aura.className='ambient-aura';aura.setAttribute('aria-hidden','true');
-  document.body.prepend(prog,grain,aura);
+ /* Shiny cursor spotlight & top scroll meter (no grain overlay) */
+ let prog=$('.scroll-progress');
+ if(!prog){
+  prog=document.createElement('div');prog.className='scroll-progress';prog.setAttribute('aria-hidden','true');
+  document.body.prepend(prog);
+  if(finePointer&&!reduce){
+   const aura=document.createElement('div');aura.className='ambient-aura';aura.setAttribute('aria-hidden','true');
+   prog.after(aura);
+  }
  }
 
  /* Weighted smooth wheel scroll on desktop */
@@ -93,16 +96,16 @@
 
  /* Scroll progress & hero photo scroll parallax */
  let scrollTick=false;
+ const heroImg=$('.hero-image'),heroCopy=$('.hero-copy');
  function updateScroll(){
   scrollTick=false;
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max));
-  document.documentElement.style.setProperty('--scroll',ratio.toFixed(4));
-  const heroImg=$('.hero-image'),heroCopy=$('.hero-copy');
-  if(!reduce&&scrollY<innerHeight*1.5){
+  if(prog)prog.style.transform=`scaleX(${ratio.toFixed(4)})`;
+  if(!reduce&&scrollY<innerHeight*1.25){
    const p=Math.min(1,Math.max(0,scrollY/Math.max(1,innerHeight)));
    if(heroImg)heroImg.style.transform=`scale(${(1.06+p*0.09).toFixed(3)}) translate3d(0,${(scrollY*0.16).toFixed(1)}px,0)`;
-   if(heroCopy)heroCopy.style.transform=`translate3d(0,${(scrollY*-0.08).toFixed(1)}px,0)`;
+   if(heroCopy&&finePointer)heroCopy.style.transform=`translate3d(0,${(scrollY*-0.08).toFixed(1)}px,0)`;
   }
  }
  window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(updateScroll);}},{passive:true});
@@ -172,9 +175,9 @@
   menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));
  }
 
- /* Fixed call button visibility on landing hero */
+ /* Fixed call button visibility & pause offscreen hero shimmer */
  const hero=$('.hero'),call=$('.fixed-call');
- if(hero&&call)new IntersectionObserver(([entry])=>{call.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
+ if(hero)new IntersectionObserver(([entry])=>{hero.classList.toggle('is-offscreen',!entry.isIntersecting);if(call)call.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
 
  /* Ribbon House walkthrough tabs + swipe */
  const roomIndex=$('.walk-index');
@@ -245,26 +248,33 @@
  const dock=document.querySelector('.floating-dock');
  if(dock){
   const links=[...dock.querySelectorAll('a')],pill=dock.querySelector('.dock-indicator');
-  function select(link){links.forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','location');pill.style.width=link.offsetWidth+'px';pill.style.transform=`translateX(${link.offsetLeft-parseFloat(getComputedStyle(dock).paddingLeft)}px)`;}
-  select(links[0]);
+  let activeDockLink=null,dockPad=parseFloat(getComputedStyle(dock).paddingLeft)||7;
+  function select(link,force){
+   if(!link||(!force&&link===activeDockLink))return;
+   activeDockLink=link;
+   links.forEach(a=>a.removeAttribute('aria-current'));
+   link.setAttribute('aria-current','location');
+   pill.style.width=link.offsetWidth+'px';
+   pill.style.transform=`translateX(${link.offsetLeft-dockPad}px)`;
+  }
+  select(links[0],true);
   const sections=links.map(a=>document.getElementById(a.dataset.section)).filter(Boolean);
   const visible=new Set();
   function track(){
    const readingLine=innerHeight*.4;let current=links[0];
    for(const section of sections){
     const r=section.getBoundingClientRect();
-    if(visible.has(section)&&r.top<=readingLine&&r.bottom>0)current=links.find(a=>a.dataset.section===section.id)||current;
-    else if(r.top<=readingLine)current=links.find(a=>a.dataset.section===section.id)||current;
+    if((visible.has(section)&&r.top<=readingLine&&r.bottom>0)||r.top<=readingLine)current=links.find(a=>a.dataset.section===section.id)||current;
    }
-   select(current);
+   select(current,false);
   }
-  syncDock=track;
+  syncDock=()=>track();
   const sectionObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)});track()},{rootMargin:'-10% 0px -50% 0px',threshold:[0,.1,.5,1]});
   sections.forEach(section=>sectionObserver.observe(section));
-  links.forEach(a=>a.addEventListener('click',()=>select(a)));
+  links.forEach(a=>a.addEventListener('click',()=>select(a,false)));
   track();
-  window.addEventListener('resize',()=>select(links.find(a=>a.hasAttribute('aria-current'))||links[0]));
-  document.fonts.ready.then(track);
+  window.addEventListener('resize',()=>{dockPad=parseFloat(getComputedStyle(dock).paddingLeft)||7;select(activeDockLink||links[0],true);},{passive:true});
+  document.fonts.ready.then(()=>{dockPad=parseFloat(getComputedStyle(dock).paddingLeft)||7;select(activeDockLink||links[0],true);});
  }
 
  /* Magnetic CTA + shiny radial hover on 4 planning cards + 3D portal cards */
