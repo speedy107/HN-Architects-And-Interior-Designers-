@@ -182,7 +182,7 @@
   const scenes=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let activeRoom=0;
-  function selectRoom(index,reveal){
+  function selectRoom(index,reveal,dir=1){
    if(index===activeRoom&&reveal)return;
    activeRoom=index;
    tabs.forEach((tab,position)=>{
@@ -195,7 +195,8 @@
    frame.loading='eager';
    if(reveal&&!motion.matches){
     frame.getAnimations().forEach(animation=>animation.cancel());
-    frame.animate([{clipPath:'inset(0 0 0 9%)',opacity:.55},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)'});
+    const fromClip=dir<0?'inset(0 9% 0 0)':'inset(0 0 0 9%)';
+    frame.animate([{clipPath:fromClip,opacity:.55},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)'});
    }
   }
   roomIndex.setAttribute('role','tablist');
@@ -204,26 +205,34 @@
    scenes[index].setAttribute('role','tabpanel');
    scenes[index].setAttribute('aria-labelledby',tab.id);
    scenes[index].tabIndex=0;
-   tab.addEventListener('click',()=>selectRoom(index,true));
+   tab.addEventListener('click',()=>selectRoom(index,true,index>=activeRoom?1:-1));
    tab.addEventListener('keydown',event=>{
     const destinations={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,ArrowUp:(index+tabs.length-1)%tabs.length,ArrowDown:(index+1)%tabs.length,Home:0,End:tabs.length-1};
     const destination=destinations[event.key];
     if(!Number.isInteger(destination))return;
     event.preventDefault();
-    selectRoom(destination,true);
+    selectRoom(destination,true,event.key==='ArrowLeft'||event.key==='ArrowUp'?-1:1);
     tabs[destination].focus();
    });
   });
   const walkScenes=$('.walk-scenes');
   if(walkScenes){
+   const arrows=document.createElement('div');
+   arrows.className='walk-arrows';
+   arrows.innerHTML='<button type="button" class="walk-btn walk-prev" aria-label="Previous room">←</button><button type="button" class="walk-btn walk-next" aria-label="Next room">→</button>';
+   walkScenes.classList.add('has-arrows');
+   walkScenes.append(arrows);
+   $('.walk-prev',arrows).addEventListener('click',()=>selectRoom((activeRoom-1+tabs.length)%tabs.length,true,-1));
+   $('.walk-next',arrows).addEventListener('click',()=>selectRoom((activeRoom+1)%tabs.length,true,1));
    let dragX=null;
-   walkScenes.addEventListener('pointerdown',e=>{if(e.button===0)dragX=e.clientX;},{passive:true});
+   walkScenes.addEventListener('pointerdown',e=>{if(e.button===0&&!e.target.closest('.walk-arrows'))dragX=e.clientX;},{passive:true});
+   walkScenes.addEventListener('pointercancel',()=>{dragX=null;},{passive:true});
    walkScenes.addEventListener('pointerup',e=>{
     if(dragX===null)return;
     const dx=e.clientX-dragX;dragX=null;
     if(Math.abs(dx)>44){
-     const next=(activeRoom+(dx<0?1:-1)+tabs.length)%tabs.length;
-     selectRoom(next,true);
+     const dir=dx<0?1:-1;
+     selectRoom((activeRoom+dir+tabs.length)%tabs.length,true,dir);
     }
    },{passive:true});
   }
