@@ -289,23 +289,6 @@
     card.style.setProperty('--my',(e.clientY-r.top)+'px');
    },{passive:true});
   });
-  $$('.portal').forEach(portal=>{
-   const glint=document.createElement('span');
-   glint.className='portal-glint';glint.setAttribute('aria-hidden','true');
-   portal.prepend(glint);
-   let pRaf=0,gx=0,gy=0;
-   portal.addEventListener('pointermove',e=>{
-    const r=portal.getBoundingClientRect();
-    gx=e.clientX-r.left-220;gy=e.clientY-r.top-220;
-    if(!pRaf){
-     pRaf=requestAnimationFrame(()=>{
-      pRaf=0;
-      glint.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
-     });
-    }
-   },{passive:true});
-   portal.addEventListener('pointerleave',()=>{if(pRaf){cancelAnimationFrame(pRaf);pRaf=0;}});
-  });
  }
 
  /* Shutter curtain & baseline reveals (progressive, never stuck hidden) */
