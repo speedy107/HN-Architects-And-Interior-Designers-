@@ -124,8 +124,7 @@
     cursor.classList.toggle('hover',!!interactive);
     if(cursorTag){
      let tag='';
-     if(t.closest('.portal'))tag='EXPLORE';
-     else if(t.closest('.portfolio-cover'))tag='VIEW';
+     if(t.closest('.portfolio-cover'))tag='VIEW';
      else if(t.closest('.portfolio-photo img,.construction-gallery img'))tag='ZOOM +';
      else if(t.closest('.fixed-call'))tag='CALL';
      cursorTag.textContent=tag;

@@ -286,7 +286,7 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 .about-hn .studio-side h2{font:600 12px/1.5 var(--avant);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .about-description{font:clamp(35px,4.2vw,66px)/1.18 var(--display);max-width:23ch}
 .about-bottom{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-top:55px;padding-bottom:35px;border-bottom:1px solid var(--line)}
-.founder>p{font:400 24px/1.3 var(--editorial);font-style:italic;color:var(--gold-bright);margin-bottom:6px}
+.founder>p{font:400 clamp(32px,3vw,44px)/1.18 var(--editorial);font-style:italic;color:var(--gold-bright);margin-bottom:8px}
 .founder>span{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .completed-sites{display:flex;align-items:center;gap:20px}
 .completed-sites strong{font-family:HN-Numerals,var(--sans);font-size:74px;line-height:1;font-weight:500;font-variant-numeric:lining-nums proportional-nums;letter-spacing:-.045em;color:var(--gold-bright)}
@@ -537,7 +537,7 @@ html.intro-pending body{overflow:hidden}
  .about-description{font-size:35px}
  .about-bottom{gap:28px;align-items:start;flex-direction:column;margin-top:35px}
  .completed-sites strong{font-size:62px}
- .founder>p{font-size:21px}
+ .founder>p{font-size:30px}
  .contact{padding:68px var(--gutter)}
  .contact h2{font-size:48px;margin-bottom:36px}
  .contact-methods{flex-direction:column;gap:32px}
