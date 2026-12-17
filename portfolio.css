@@ -113,17 +113,18 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 /* Floating call button */
 .fixed-call{
  position:fixed;right:var(--gutter);top:22px;z-index:45;
- display:flex;align-items:center;min-height:52px;padding:5px;
- border:1px solid #c8b08499;border-radius:40px;
- background:rgba(20,21,19,.68);backdrop-filter:blur(16px);
+ display:inline-flex;align-items:center;height:52px;min-height:52px;min-width:52px;padding:5px;
+ border:1px solid #c8b08499;border-radius:999px;
+ background:rgba(20,21,19,.68);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
  color:var(--gold);transition:border-color .3s,background .3s,box-shadow .3s;overflow:hidden;
  box-shadow:0 10px 30px rgba(0,0,0,.35);
 }
-.call-symbol{position:relative;display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;transition:background .3s,color .3s,transform .4s}
+.call-symbol{position:relative;display:grid;place-items:center;flex:0 0 40px;width:40px;min-width:40px;height:40px;border-radius:50%;transition:background .3s,color .3s,transform .4s}
 .call-symbol::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid var(--gold);opacity:.35;animation:callPulse 2.8s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes callPulse{0%{transform:scale(.95);opacity:.55}70%,100%{transform:scale(1.35);opacity:0}}
-.call-symbol svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
-.call-label{display:grid;max-width:0;opacity:0;white-space:nowrap;overflow:hidden;transition:max-width .45s cubic-bezier(.22,1,.36,1),opacity .3s,padding .45s;font:600 12px/1.4 var(--avant);letter-spacing:.08em}
+.call-symbol svg{display:block;flex-shrink:0;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.call-label{display:flex;flex-direction:column;justify-content:center;min-width:0;max-width:0;opacity:0;white-space:nowrap;overflow:hidden;transition:max-width .45s cubic-bezier(.22,1,.36,1),opacity .3s,padding .45s;font:600 12px/1.35 var(--avant);letter-spacing:.08em}
+.call-label>*{white-space:nowrap}
 .call-label small{font-size:10px;color:var(--ink)}
 .fixed-call:hover,.fixed-call:focus-visible{border-color:var(--gold-bright);background:rgba(200,176,132,.14);box-shadow:0 12px 34px rgba(200,176,132,.2)}
 .fixed-call:hover .call-label,.fixed-call:focus-visible .call-label{max-width:240px;opacity:1;padding:0 17px 0 10px}
