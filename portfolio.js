@@ -126,6 +126,7 @@
      let tag='';
      if(t.closest('.portfolio-cover'))tag='VIEW';
      else if(t.closest('.portfolio-photo img,.construction-gallery img'))tag='ZOOM +';
+     else if(t.closest('.fixed-wa'))tag='CHAT';
      else if(t.closest('.fixed-call'))tag='CALL';
      cursorTag.textContent=tag;
      cursor.classList.toggle('has-tag',!!tag);
@@ -171,9 +172,9 @@
   menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));
  }
 
- /* Fixed call button visibility & pause offscreen hero shimmer */
- const hero=$('.hero'),call=$('.fixed-call');
- if(hero)new IntersectionObserver(([entry])=>{hero.classList.toggle('is-offscreen',!entry.isIntersecting);if(call)call.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
+ /* Fixed actions visibility & pause offscreen hero shimmer */
+ const hero=$('.hero'),actions=$('.fixed-actions')||$('.fixed-call');
+ if(hero)new IntersectionObserver(([entry])=>{hero.classList.toggle('is-offscreen',!entry.isIntersecting);if(actions)actions.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
 
  /* Ribbon House walkthrough tabs + swipe */
  const roomIndex=$('.walk-index');
