@@ -126,7 +126,6 @@
      let tag='';
      if(t.closest('.portfolio-cover'))tag='VIEW';
      else if(t.closest('.portfolio-photo img,.construction-gallery img'))tag='ZOOM +';
-     else if(t.closest('.fixed-wa'))tag='CHAT';
      else if(t.closest('.fixed-call'))tag='CALL';
      cursorTag.textContent=tag;
      cursor.classList.toggle('has-tag',!!tag);
@@ -172,9 +171,9 @@
   menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));
  }
 
- /* Fixed actions visibility & pause offscreen hero shimmer */
- const hero=$('.hero'),actions=$('.fixed-actions')||$('.fixed-call');
- if(hero)new IntersectionObserver(([entry])=>{hero.classList.toggle('is-offscreen',!entry.isIntersecting);if(actions)actions.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
+ /* Fixed call visibility & pause offscreen hero shimmer */
+ const hero=$('.hero'),call=$('.fixed-call');
+ if(hero)new IntersectionObserver(([entry])=>{hero.classList.toggle('is-offscreen',!entry.isIntersecting);if(call)call.hidden=entry.isIntersecting;},{threshold:0}).observe(hero);
 
  /* Ribbon House walkthrough tabs + swipe */
  const roomIndex=$('.walk-index');
@@ -225,6 +224,10 @@
    walkScenes.append(arrows);
    $('.walk-prev',arrows).addEventListener('click',()=>selectRoom((activeRoom-1+tabs.length)%tabs.length,true,-1));
    $('.walk-next',arrows).addEventListener('click',()=>selectRoom((activeRoom+1)%tabs.length,true,1));
+   walkScenes.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();selectRoom((activeRoom-1+tabs.length)%tabs.length,true,-1);}
+    else if(e.key==='ArrowRight'){e.preventDefault();selectRoom((activeRoom+1)%tabs.length,true,1);}
+   });
    let dragX=null;
    walkScenes.addEventListener('pointerdown',e=>{if(e.button===0&&!e.target.closest('.walk-arrows'))dragX=e.clientX;},{passive:true});
    walkScenes.addEventListener('pointercancel',()=>{dragX=null;},{passive:true});
