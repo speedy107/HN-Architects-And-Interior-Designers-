@@ -294,50 +294,42 @@
   });
  }
 
- /* Planning monograph rows — paired interior plate swap (preload so hover never flashes blank) */
- const planRows=$$('.planning-grid article'),planImg=$('.planning-photo img'),planCap=$('.planning-figure figcaption');
- if(planRows.length&&planImg&&planCap){
-  let activePlan=planRows[0];
-  const planCache=new Map();
-  function loadPlan(src){
-   if(planCache.has(src))return planCache.get(src);
-   const im=new Image();im.src=src;planCache.set(src,im);return im;
+ /* Interactive architectural floor-plan blueprint layers */
+ const bpLayout=$('.bp-layout'),bpTabs=$$('.bp-tab'),bpAll=$('.bp-all'),bpNoteH=$('.bp-mobile-note h3'),bpNoteP=$('.bp-mobile-note p');
+ if(bpLayout&&bpTabs.length){
+  let lastSingle='use';
+  function setLayer(layer,tab){
+   bpLayout.dataset.layer=layer;
+   if(bpAll)bpAll.setAttribute('aria-pressed',String(layer==='all'));
+   bpTabs.forEach(t=>{
+    const on=layer==='all'||t===tab;
+    t.classList.toggle('is-active',layer==='all'?false:t===tab);
+    t.setAttribute('aria-selected',String(layer!=='all'&&t===tab));
+   });
+   if(layer!=='all'&&tab){
+    lastSingle=layer;
+    if(bpNoteH)bpNoteH.textContent=tab.querySelector('h3')?.textContent||'';
+    if(bpNoteP)bpNoteP.textContent=tab.querySelector('p')?.textContent||'';
+   }else if(layer==='all'&&bpNoteH&&bpNoteP){
+    bpNoteH.textContent='All four layers active.';
+    bpNoteP.textContent='Zoning, circulation pathways, daylight sweeps, and millwork coordinated in one drawing before site work begins.';
+   }
   }
-  const planSec=$('#planning');
-  if(planSec&&finePointer&&'IntersectionObserver' in window){
-   const po=new IntersectionObserver(([e])=>{
-    if(!e.isIntersecting)return;
-    planRows.forEach(r=>r.dataset.img&&loadPlan(r.dataset.img));
-    po.disconnect();
-   },{rootMargin:'300px 0px'});
-   po.observe(planSec);
-  }
-  function activatePlan(row){
-   if(!row||row===activePlan)return;
-   activePlan.classList.remove('is-active');
-   row.classList.add('is-active');
-   activePlan=row;
-   const nextSrc=row.dataset.img,nextCap=row.dataset.cap||'';
-   if(!nextSrc||planImg.getAttribute('src')===nextSrc){planCap.textContent=nextCap;return;}
-   const cached=loadPlan(nextSrc);
-   const apply=()=>{
-    if(activePlan!==row)return;
-    planImg.classList.add('is-swapping');
-    setTimeout(()=>{
-     if(activePlan!==row)return;
-     planImg.src=nextSrc;
-     planCap.textContent=nextCap;
-     requestAnimationFrame(()=>planImg.classList.remove('is-swapping'));
-    },90);
-   };
-   if(cached.complete)apply();
-   else cached.addEventListener('load',apply,{once:true});
-  }
-  planRows.forEach(row=>{
-   row.addEventListener('pointerenter',()=>activatePlan(row));
-   row.addEventListener('focus',()=>activatePlan(row));
-   row.addEventListener('click',()=>activatePlan(row));
+  bpTabs.forEach(tab=>{
+   tab.addEventListener('click',()=>setLayer(tab.dataset.setLayer,tab));
+   tab.addEventListener('pointerenter',()=>{if(finePointer&&bpLayout.dataset.layer!=='all')setLayer(tab.dataset.setLayer,tab);});
+   tab.addEventListener('focus',()=>setLayer(tab.dataset.setLayer,tab));
   });
+  if(bpAll){
+   bpAll.addEventListener('click',()=>{
+    if(bpLayout.dataset.layer==='all'){
+     const prev=bpTabs.find(t=>t.dataset.setLayer===lastSingle)||bpTabs[0];
+     setLayer(prev.dataset.setLayer,prev);
+    }else{
+     setLayer('all',null);
+    }
+   });
+  }
  }
 
  /* Shutter curtain & baseline reveals (progressive, never stuck hidden) */
