@@ -294,10 +294,24 @@
   });
  }
 
- /* Planning monograph rows — paired interior plate swap */
+ /* Planning monograph rows — paired interior plate swap (preload so hover never flashes blank) */
  const planRows=$$('.planning-grid article'),planImg=$('.planning-photo img'),planCap=$('.planning-figure figcaption');
  if(planRows.length&&planImg&&planCap){
   let activePlan=planRows[0];
+  const planCache=new Map();
+  function loadPlan(src){
+   if(planCache.has(src))return planCache.get(src);
+   const im=new Image();im.src=src;planCache.set(src,im);return im;
+  }
+  const planSec=$('#planning');
+  if(planSec&&finePointer&&'IntersectionObserver' in window){
+   const po=new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)return;
+    planRows.forEach(r=>r.dataset.img&&loadPlan(r.dataset.img));
+    po.disconnect();
+   },{rootMargin:'300px 0px'});
+   po.observe(planSec);
+  }
   function activatePlan(row){
    if(!row||row===activePlan)return;
    activePlan.classList.remove('is-active');
@@ -305,16 +319,19 @@
    activePlan=row;
    const nextSrc=row.dataset.img,nextCap=row.dataset.cap||'';
    if(!nextSrc||planImg.getAttribute('src')===nextSrc){planCap.textContent=nextCap;return;}
-   planImg.classList.add('is-swapping');
-   const preload=new Image();
-   preload.src=nextSrc;
-   const swap=()=>{
+   const cached=loadPlan(nextSrc);
+   const apply=()=>{
     if(activePlan!==row)return;
-    planImg.src=nextSrc;
-    planCap.textContent=nextCap;
-    requestAnimationFrame(()=>planImg.classList.remove('is-swapping'));
+    planImg.classList.add('is-swapping');
+    setTimeout(()=>{
+     if(activePlan!==row)return;
+     planImg.src=nextSrc;
+     planCap.textContent=nextCap;
+     requestAnimationFrame(()=>planImg.classList.remove('is-swapping'));
+    },90);
    };
-   setTimeout(swap,120);
+   if(cached.complete)apply();
+   else cached.addEventListener('load',apply,{once:true});
   }
   planRows.forEach(row=>{
    row.addEventListener('pointerenter',()=>activatePlan(row));
