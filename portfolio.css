@@ -197,6 +197,7 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 .bp-layout[data-layer="all"] .bp-layer-light{opacity:1}
 .bp-layout[data-layer="detail"] .bp-layer-detail,
 .bp-layout[data-layer="all"] .bp-layer-detail{opacity:1;stroke:#ead6ae;stroke-width:1.05}
+.bp-layout[data-layer="all"] .bp-light-legend{opacity:0}
 .bp-layout[data-layer="flow"] .bp-route,
 .bp-layout[data-layer="all"] .bp-route{animation:bpDash 18s linear infinite}
 @keyframes bpDash{to{stroke-dashoffset:-260}}
