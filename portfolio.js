@@ -286,20 +286,40 @@
   document.fonts.ready.then(()=>{dockPad=parseFloat(getComputedStyle(dock).paddingLeft)||7;select(activeDockLink||links[0],true);});
  }
 
- /* Magnetic CTA + shiny radial hover on 4 planning cards + 3D portal cards */
- if(!reduce&&finePointer){
-  if(window.gsap){
-   $$('.magnetic').forEach(el=>{
-    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.15,y:(e.clientY-r.top-r.height/2)*.2,duration:.4,ease:'power2.out'})});
-    el.addEventListener('pointerleave',()=>gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}));
-   });
+ /* Magnetic CTA */
+ if(!reduce&&finePointer&&window.gsap){
+  $$('.magnetic').forEach(el=>{
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.15,y:(e.clientY-r.top-r.height/2)*.2,duration:.4,ease:'power2.out'})});
+   el.addEventListener('pointerleave',()=>gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}));
+  });
+ }
+
+ /* Planning monograph rows — paired interior plate swap */
+ const planRows=$$('.planning-grid article'),planImg=$('.planning-photo img'),planCap=$('.planning-figure figcaption');
+ if(planRows.length&&planImg&&planCap){
+  let activePlan=planRows[0];
+  function activatePlan(row){
+   if(!row||row===activePlan)return;
+   activePlan.classList.remove('is-active');
+   row.classList.add('is-active');
+   activePlan=row;
+   const nextSrc=row.dataset.img,nextCap=row.dataset.cap||'';
+   if(!nextSrc||planImg.getAttribute('src')===nextSrc){planCap.textContent=nextCap;return;}
+   planImg.classList.add('is-swapping');
+   const preload=new Image();
+   preload.src=nextSrc;
+   const swap=()=>{
+    if(activePlan!==row)return;
+    planImg.src=nextSrc;
+    planCap.textContent=nextCap;
+    requestAnimationFrame(()=>planImg.classList.remove('is-swapping'));
+   };
+   setTimeout(swap,120);
   }
-  $$('.planning-grid article').forEach(card=>{
-   card.addEventListener('pointermove',e=>{
-    const r=card.getBoundingClientRect();
-    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
-    card.style.setProperty('--my',(e.clientY-r.top)+'px');
-   },{passive:true});
+  planRows.forEach(row=>{
+   row.addEventListener('pointerenter',()=>activatePlan(row));
+   row.addEventListener('focus',()=>activatePlan(row));
+   row.addEventListener('click',()=>activatePlan(row));
   });
  }
 
