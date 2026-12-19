@@ -182,7 +182,7 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 .planning{padding:115px var(--gutter) 125px;background:var(--bg);border-top:1px solid var(--line);overflow-x:clip}
 .planning-intro{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:54px}
 .planning-intro h2{font-size:clamp(42px,4.8vw,74px);max-width:14ch}
-.planning-intro>p{max-width:34ch;color:var(--muted);font-size:15.5px;line-height:1.7;margin:0}
+.planning-intro>p{max-width:34ch;color:var(--muted);font:500 clamp(19px,1.5vw,21px)/1.5 Cormorant,Georgia,serif;letter-spacing:.01em;margin:0}
 .bp-layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(300px,.88fr);gap:clamp(32px,5vw,76px);align-items:center}
 .bp-stage{background:#10110f;border:1px solid rgba(200,176,132,.22);padding:18px 18px 14px}
 .bp-svg{display:block;width:100%;height:auto;font-family:var(--avant)}
@@ -354,7 +354,7 @@ body.menu-open,body.menu-open *{cursor:auto!important}
 .completed-sites{display:flex;align-items:center;gap:20px}
 .completed-sites strong{font-family:HN-Numerals,var(--sans);font-size:74px;line-height:1;font-weight:500;font-variant-numeric:lining-nums proportional-nums;letter-spacing:-.045em;color:var(--gold-bright)}
 .completed-sites>span{max-width:9ch;font:500 12px/1.5 var(--avant);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.about-note{font-size:16px;max-width:49ch;color:var(--muted);margin-top:30px;line-height:1.8}
+.about-note{font:500 clamp(20px,1.75vw,23px)/1.55 Cormorant,Georgia,serif;letter-spacing:.01em;max-width:46ch;color:var(--muted);margin-top:26px}
 
 /* Contact & Footer */
 .contact{
